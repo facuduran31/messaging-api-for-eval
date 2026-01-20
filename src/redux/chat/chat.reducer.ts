@@ -5,7 +5,6 @@ import { Pagination } from "../../api/types/paginated";
 import { ChatsSlice } from "./chat.types";
 
 export const chatReducers = {
-  // ✅ Carga inicial: reemplaza todo (array -> record)
   setChatEvents: (
     state: ChatsSlice,
     action: PayloadAction<Message[] | undefined>,
@@ -24,7 +23,6 @@ export const chatReducers = {
     );
   },
 
-  // ✅ Paginación: mergea un array dentro del record existente
   setMergeChatEvents: (state: ChatsSlice, action: PayloadAction<Message[]>) => {
     if (!state.chatEvents) state.chatEvents = {};
 

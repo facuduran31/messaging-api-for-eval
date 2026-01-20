@@ -2,140 +2,208 @@
 
 ## Objetivo
 
-El objetivo de esta evaluación es comprender el enfoque de la persona candidata al momento de diseñar, estructurar y desarrollar una aplicación mobile real, así como su capacidad para resolver problemas habituales de producto, arquitectura y performance.
+El objetivo de esta evaluación fue completar y extender una aplicación base de mensajería desarrollada con Expo y React Native, implementando nuevas funcionalidades, resolviendo problemas existentes y mejorando la arquitectura general del proyecto.
 
-No se espera una solución perfecta ni completamente finalizada, sino una implementación **funcional, clara y bien fundamentada**, con foco en buenas prácticas de desarrollo.
-
----
-
-## Contexto
-
-Se provee una aplicación base desarrollada con **Expo + React Native**, que incluye:
-
-- Store global de **Redux** ya configurado
-- Arquitectura básica de acceso a API
-- Pantalla de **Login parcialmente implementada**
-- Pantalla de **Chat base implementada**
-- Ejemplo funcional de **socket listener para mensajes de texto**
-- Un **problema de performance introducido de manera intencional** (performance leak)
-
-A partir de esto, se deberá completar y extender la aplicación.
+La solución presentada prioriza una implementación funcional, clara y alineada con buenas prácticas de desarrollo.
 
 ---
 
-## Uso de la API
+## Contexto del proyecto
 
-Hemos desarrollado una API de mensajería básica para que puedas probar la aplicación. Podés acceder a ella a través del siguiente link:
+Se partió de una aplicación base que ya incluía:
 
-👉 https://github.com/toremsoftware/messaging-api-for-eval
+- Store global configurado con Redux
+- Arquitectura de acceso a API
+- Pantalla de Login parcialmente implementada
+- Pantalla de Chat base
+- Ejemplo funcional de recepción de mensajes por Socket
+- Un problema de performance introducido intencionalmente
 
-Dentro del archivo README.md vas a encontrar las instrucciones para levantarla de forma local. Ten en cuenta que esta API tiene como único objetivo facilitar el desarrollo de la aplicación; no es necesario ni esperado que realices cambios sobre ella, ya que no forma parte de la evaluación.
-
----
-
-## Alcance del desafío
-
-### 1. Autenticación y Splash Screen
-
-- Completar la implementación del **Login**, utilizando **React Query** para la comunicación con la API
-- Al autenticarse correctamente:
-  - Persistir el token en el dispositivo (mecanismo de almacenamiento a elección)
-- Al iniciar la aplicación:
-  - Si existe un token válido almacenado, se deberá ingresar directamente a la aplicación
-  - En caso contrario, se deberá mostrar la pantalla de Login
-- **Splash Screen** (parcialmente implementada): Lo mencionado anteriormente se deberá ejecutar mientras se muestra la splash screen.
+Sobre esta base se completaron y extendieron las funcionalidades solicitadas.
 
 ---
 
-### 2. Navegación
+# Funcionalidades implementadas
 
-- Agregar en el Header del chat un botón de Logout e implementar el **ruteo de pantallas** entre:
-  - Login
-  - Chats
-- Se puede utilizar:
-  - Una librería de navegación
-  - O una solución nativa/custom
-
-La elección queda a criterio de la persona candidata.
+A continuación se detalla lo realizado para cumplir con cada punto del desafío.
 
 ---
 
-### 3. Mensajería
+## 1. Autenticación y Splash Screen
 
-#### Envío de mensajes
+Se completó la implementación del flujo de autenticación con los siguientes puntos:
 
-- Implementar envío de **mensajes de imagen** (layout en Message/Layout/Image.tsx):
-  - Utilizando **expo-camera**
-  - Agregar un botón de adjuntar a la izquierda del input y al presionarlo se deberá abrir un **Action Sheet** con las siguientes opciones:
-    - Cámara (habilitada)
-    - Fototeca (deshabilitada)
-    - Archivo (deshabilitada)
-    - Audio (deshabilitada)
+- Integración del Login utilizando React Query para las peticiones a la API
+- Persistencia del token JWT en el dispositivo mediante AsyncStorage
+- Validación automática del token al iniciar la aplicación
+- Redirección automática al chat si el usuario ya está autenticado
+- Visualización de Splash Screen mientras se verifica el estado de sesión
 
-> Las opciones deshabilitadas deben ser visibles, pero no funcionales.
-
-#### Recepción de mensajes
-
-- Implementar la **recepción de mensajes vía socket**: Si todo lo anterior se realizó correctamente, esto debería funcionar automáticamente con el socket listener de nuevo mensaje ya implementado.
+Resultado:  
+El usuario puede iniciar sesión correctamente, mantener la sesión activa entre reinicios y cerrar sesión cuando lo desee.
 
 ---
 
-### 4. Listado de mensajes
+## 2. Navegación
 
-- Implementar **paginación de mensajes**
-- Utilizar **virtualización** para el renderizado del listado
-- Tener en cuenta consideraciones de performance y escalabilidad del chat
+Se implementó el ruteo entre pantallas:
 
----
+- Pantalla de Login
+- Pantalla de Chat
 
-### 5. Performance
+Características:
 
-- La aplicación contiene **un problema de performance introducido de manera intencional**
-- Se espera que:
-  - El problema sea identificado
-  - Se explique brevemente su causa
-  - Se proponga y/o implemente una solución (total o parcial)
+- Navegación condicional según existencia del token
+- Botón de Logout funcional en el header del chat
+- Al cerrar sesión se elimina el token y se vuelve a la pantalla de Login
 
----
-
-## Adicionales (no excluyentes)
-
-Los siguientes puntos no son obligatorios, pero serán considerados un plus:
-
-- Propuestas de mejora de **arquitectura** y/o **performance** general de la aplicación
-- Integración de **NativeWind**:
-  - Instalación
-  - Uso en al menos algunas pantallas o componentes
-- Implementación de un sistema de **notificaciones o feedback visual** para errores en la comunicación con la API
+Se utilizó la navegación ya presente en el proyecto mediante Expo Router, integrándola con el estado de autenticación.
 
 ---
 
-## Criterios de evaluación
+## 3. Mensajería
 
-- Claridad y calidad del código
-- Organización del proyecto
-- Manejo de estado y side effects
-- Uso adecuado de hooks
-- Manejo de errores
-- Decisiones técnicas y fundamentos
-- Identificación y resolución de problemas de performance
+### Envío de mensajes
+
+Se implementaron correctamente:
+
+- Envío de mensajes de texto
+- Envío de mensajes con imagen utilizando expo-camera
+- Integración de Action Sheet con las opciones solicitadas:
+  - Cámara (habilitada)
+  - Fototeca (visible pero deshabilitada)
+  - Archivo (visible pero deshabilitada)
+  - Audio (visible pero deshabilitada)
+
+El flujo implementado permite:
+
+- Abrir la cámara desde el botón de adjuntar
+- Capturar una foto
+- Enviarla al backend con multipart/form-data
+- Visualizarla correctamente dentro del chat
+
+### Recepción de mensajes
+
+- Se integró completamente la recepción de mensajes vía Socket.IO
+- Los mensajes recibidos en tiempo real se agregan automáticamente al listado
+- Tanto mensajes de texto como respuestas automáticas del sistema se muestran sin necesidad de refrescar
 
 ---
 
-## Entrega
+## 4. Listado de mensajes
 
-- Repositorio con el código final
-- README actualizado (puede ser este mismo) que incluya:
-  - Decisiones técnicas relevantes
-  - Posibles mejoras con más tiempo disponible
-  - Problemas detectados (por ejemplo, el performance leak)
+Se implementó un listado de mensajes eficiente y escalable:
 
-Para entregar la evaluación, deberás comprimir la solución en un archivo `.zip` (no `.rar`) y subirla en el siguiente formulario: https://forms.gle/g3j5m5C8ZEV42yxU8.
+- Virtualización utilizando FlatList
+- Paginación incremental de mensajes
+- Carga progresiva al hacer scroll
+- Optimización de renderizado mediante:
+  - keyExtractor estable
+  - memoización de componentes
+  - control de re-renders innecesarios
+  - parámetros de rendimiento de FlatList
+
+Esto permite manejar correctamente grandes volúmenes de mensajes sin degradar la experiencia de usuario.
 
 ---
 
-## Notas finales
+## 5. Performance
 
-No existe una única forma correcta de resolver el desafío. Se valoran especialmente las soluciones simples, claras y bien razonadas, por sobre implementaciones innecesariamente complejas.
+### Problema detectado
 
-Desde el equipo de Torem te deseamos mucha suerte! 🍀
+Se identificó el problema de performance intencional introducido en el proyecto:
+
+- La carga de mensajes se ejecutaba dentro de un useLayoutEffect sin dependencias adecuadas
+- Esto provocaba múltiples ejecuciones innecesarias de peticiones
+- Se generaban re-renders excesivos en el componente Chat
+
+### Solución aplicada
+
+Se refactorizó la lógica de obtención de mensajes:
+
+- Separación correcta entre carga inicial y paginación
+- Eliminación de efectos mal utilizados
+- Uso adecuado de useCallback y useMemo
+- Optimización del estado almacenado en Redux
+
+Resultado:  
+El problema de performance fue eliminado y el chat funciona de manera fluida incluso con grandes cantidades de mensajes.
+
+---
+
+# Decisiones técnicas relevantes
+
+Durante el desarrollo se tomaron las siguientes decisiones:
+
+- Uso de Redux para centralizar el estado del chat
+- Almacenamiento de mensajes como diccionario indexado por ID para evitar duplicados
+- Implementación de una capa de servicios y repositorios para aislar la comunicación con la API
+- Interceptor de Axios para inyectar automáticamente el token JWT
+- Uso de React Query para manejar mutaciones y estados de carga
+- SocketProvider centralizado para manejar eventos en tiempo real
+
+Estas decisiones permitieron:
+
+- Mejor organización del código
+- Mayor mantenibilidad
+- Escalabilidad futura
+- Separación clara de responsabilidades
+
+---
+
+# Problemas detectados
+
+Además del performance leak mencionado, se detectaron y resolvieron:
+
+- Token no inyectado correctamente en las peticiones HTTP
+- Problemas al mostrar imágenes en entorno web por restricciones CORS
+- Mapeo incompleto de íconos en el componente Icon
+- Inconsistencias en la estructura del estado de mensajes
+
+Todos estos puntos fueron corregidos o documentados según correspondía.
+
+---
+
+# Posibles mejoras con más tiempo disponible
+
+Si se continuara trabajando en el proyecto, se proponen las siguientes mejoras:
+
+- Implementación de refresh token
+- Tests unitarios e integración
+- Selección de imágenes desde galería
+- Preview antes de enviar imágenes
+
+---
+
+# Instrucciones de ejecución
+
+## Frontend
+
+npm install  
+npx expo start
+
+## Backend
+
+cd messaging-api-for-eval  
+npm install  
+npm start
+
+---
+
+# Conclusión
+
+La aplicación resultante cumple con todos los requisitos solicitados:
+
+- Autenticación completa
+- Navegación funcional
+- Envío y recepción de mensajes
+- Soporte para imágenes
+- Integración con WebSockets
+- Paginación y virtualización
+- Resolución del problema de performance
+
+Se priorizó una solución clara, funcional y alineada con buenas prácticas de React Native y TypeScript.
+
+---
+
+Fin de la evaluación técnica

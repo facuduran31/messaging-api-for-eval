@@ -29,7 +29,6 @@ function Body() {
   const { mutate: getEvents, isPending } = useGetEvents();
   const [isFetchingMore, setIsFetchingMore] = useState(false);
 
-  // ✅ ordenado (y memoizado)
   const data = useMemo(() => {
     const arr = Object.values(eventsById);
     arr.sort(
@@ -42,7 +41,6 @@ function Body() {
   const offset = pagination?.offset ?? DEFAULT_OFFSET;
   const limit = pagination?.limit ?? DEFAULT_LIMIT;
 
-  // El backend te manda totalMessages
   const totalMessages = (pagination as any)?.totalMessages ?? 0;
   const hasMore = offset + limit < totalMessages;
 

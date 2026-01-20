@@ -16,7 +16,7 @@ export const chatsSlice = createSlice({
 
 export const {
   setChatEvents,
-  setMergeChatEvents, // ✅ NUEVO
+  setMergeChatEvents,
   setChatPagination,
   setMessageInput,
   setAddEvent,

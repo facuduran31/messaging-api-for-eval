@@ -16,7 +16,7 @@ import { ThemedView } from "../../components/ThemedView/ThemedView";
 import { Color } from "../../constants/colors";
 
 interface LoginProps {
-  onLoginSuccess?: () => void; // callback para avisar a HomeScreen
+  onLoginSuccess?: () => void;
 }
 
 function Login({ onLoginSuccess }: LoginProps) {
@@ -39,7 +39,7 @@ function Login({ onLoginSuccess }: LoginProps) {
         onSuccess: async (data) => {
           await AsyncStorage.setItem("token", data.token);
 
-          if (onLoginSuccess) onLoginSuccess(); // avisamos a HomeScreen
+          if (onLoginSuccess) onLoginSuccess();
           setLoading(false);
         },
         onError: (err: any) => {
