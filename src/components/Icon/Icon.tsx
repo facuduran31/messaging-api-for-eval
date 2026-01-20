@@ -21,6 +21,11 @@ const MAPPING = {
   "settings.fill": "settings",
   "check.fill": "check",
   "send.fill": "send",
+  plus: "add",
+  "plus.circle": "add-circle-outline",
+  "plus.circle.fill": "add-circle",
+
+  camera: "camera",
 } as IconMapping;
 
 /**

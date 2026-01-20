@@ -1,3 +1,4 @@
+import { ActionSheetProvider } from "@expo/react-native-action-sheet";
 import {
   DarkTheme,
   DefaultTheme,
@@ -9,6 +10,7 @@ import { StatusBar } from "expo-status-bar";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import "react-native-reanimated";
 import { Provider } from "react-redux";
+
 import { HttpStatusCode } from "../api/baseRepositories/api/http/constants";
 import { BaseError } from "../api/errors/BaseError";
 import { useColorScheme } from "../hooks/useColorSchemeWeb";
@@ -28,7 +30,6 @@ export default function RootLayout() {
       if (status === HttpStatusCode.UNAUTHORIZED) {
         return clearStorage();
       }
-
       // NOTE: Handle other global errors here, f.e.g. show a toast notification
     }
   };
@@ -53,13 +54,15 @@ export default function RootLayout() {
           value={colorScheme === "dark" ? DarkTheme : DefaultTheme}
         >
           <SocketProvider>
-            <GestureHandlerRootView>
-              <Stack>
-                <Stack.Screen name="index" options={{ headerShown: false }} />
-              </Stack>
+            <ActionSheetProvider>
+              <GestureHandlerRootView>
+                <Stack>
+                  <Stack.Screen name="index" options={{ headerShown: false }} />
+                </Stack>
 
-              <StatusBar style="light" />
-            </GestureHandlerRootView>
+                <StatusBar style="light" />
+              </GestureHandlerRootView>
+            </ActionSheetProvider>
           </SocketProvider>
         </ThemeProvider>
       </QueryClientProvider>

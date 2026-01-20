@@ -1,20 +1,54 @@
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import React, { useState } from "react";
-
 import {
+  ActivityIndicator,
+  Alert,
   Image,
   ImageBackground,
   StyleSheet,
   TextInput,
   TouchableOpacity,
 } from "react-native";
+import { useLogin } from "../../api/auth";
 import logoSource from "../../assets/images/logo_chatter_color_2.png";
 import { Text } from "../../components/Text/Text";
 import { ThemedView } from "../../components/ThemedView/ThemedView";
 import { Color } from "../../constants/colors";
 
-function Login() {
+interface LoginProps {
+  onLoginSuccess?: () => void; // callback para avisar a HomeScreen
+}
+
+function Login({ onLoginSuccess }: LoginProps) {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
+  const [loading, setLoading] = useState(false);
+
+  const loginMutation = useLogin();
+
+  const handleLogin = () => {
+    if (!username || !password) {
+      Alert.alert("Error", "Por favor ingresa usuario y contraseña");
+      return;
+    }
+
+    setLoading(true);
+    loginMutation.mutate(
+      { username, password },
+      {
+        onSuccess: async (data) => {
+          await AsyncStorage.setItem("token", data.token);
+
+          if (onLoginSuccess) onLoginSuccess(); // avisamos a HomeScreen
+          setLoading(false);
+        },
+        onError: (err: any) => {
+          Alert.alert("Error", err.message || "Credenciales inválidas");
+          setLoading(false);
+        },
+      },
+    );
+  };
 
   return (
     <ThemedView style={styles.container}>
@@ -43,8 +77,16 @@ function Login() {
             secureTextEntry
           />
 
-          <TouchableOpacity style={styles.button}>
-            <Text style={styles.buttonText}>Iniciar sesión</Text>
+          <TouchableOpacity
+            style={styles.button}
+            onPress={handleLogin}
+            disabled={loading || loginMutation.status === "pending"}
+          >
+            {loading || loginMutation.status === "pending" ? (
+              <ActivityIndicator color="#fff" />
+            ) : (
+              <Text style={styles.buttonText}>Iniciar sesión</Text>
+            )}
           </TouchableOpacity>
         </ThemedView>
       </ImageBackground>

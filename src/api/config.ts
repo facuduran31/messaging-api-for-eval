@@ -1,26 +1,24 @@
+import Constants from "expo-constants";
 import { Platform } from "react-native";
 
-const getApiUrl = () => {
-  if (Platform.OS === "ios") {
-    return "http://localhost:3000/api"; // iOS simulator
-  } else if (Platform.OS === "android") {
-    return "http://10.0.2.2:3000/api"; // Android emulator
-  } else {
-    return "http://192.168.0.222:3000/api"; // Dispositivos físicos y web
-  }
+const LAN_IP = "192.168.100.18";
+
+const isWeb = Platform.OS === "web";
+const isDevice = Constants.isDevice;
+
+const getHost = () => {
+  if (isWeb) return "localhost";
+
+  if (Platform.OS === "ios" && !isDevice) return LAN_IP;
+
+  if (Platform.OS === "android" && !isDevice) return "10.0.2.2";
+
+  return LAN_IP;
 };
 
-const getSocketUrl = () => {
-  if (Platform.OS === "ios") {
-    return "http://localhost:3000"; // iOS simulator
-  } else if (Platform.OS === "android") {
-    return "http://10.0.2.2:3000"; // Android emulator
-  } else {
-    return "http://192.168.0.222:3000"; // Dispositivos físicos y web
-  }
-};
+const host = getHost();
 
 export const config = {
-  apiUrl: getApiUrl(),
-  socketUrl: getSocketUrl(),
+  apiUrl: `http://${host}:3000/api`,
+  socketUrl: `http://${host}:3000`,
 };

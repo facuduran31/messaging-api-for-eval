@@ -9,25 +9,25 @@ interface SocketProviderProps {
   children: React.ReactNode;
 }
 
-function SocketProvider(props: SocketProviderProps) {
+function SocketProvider({ children }: SocketProviderProps) {
   const dispatch = useAppDispatch();
-
-  useEffect(() => {
-    Socket.listen(SocketEvent.NEW_MESSAGE, handleNewMessage);
-
-    return () => {
-      Socket.stop(SocketEvent.NEW_MESSAGE);
-    };
-  }, []);
 
   const handleNewMessage = useCallback(
     (data: Message) => {
       dispatch(setAddEvent(data));
     },
-    [dispatch]
+    [dispatch],
   );
 
-  return props.children;
+  useEffect(() => {
+    Socket.listen(SocketEvent.NEW_MESSAGE, handleNewMessage);
+
+    return () => {
+      Socket.stop(SocketEvent.NEW_MESSAGE, handleNewMessage);
+    };
+  }, [handleNewMessage]);
+
+  return <>{children}</>;
 }
 
 export default React.memo(SocketProvider);

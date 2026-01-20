@@ -1,3 +1,4 @@
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import io, { Socket as SocketType } from "socket.io-client";
 
 import { config } from "../config";
@@ -9,8 +10,9 @@ export class Socket {
   static start() {
     Socket.socket = io(`${config.socketUrl}`);
 
-    Socket.socket.on("connect", () => {
-      Socket.socket?.emit("join-chat", { username: "testuser" });
+    Socket.socket.on("connect", async () => {
+      const username = (await AsyncStorage.getItem("username")) || "testuser";
+      Socket.socket?.emit("join-chat", { username });
     });
   }
 
@@ -21,9 +23,7 @@ export class Socket {
 
     return new Promise<void>((resolve) => {
       const setupListener = () => {
-        Socket.socket?.on(event, (data) => {
-          callback(data);
-        });
+        Socket.socket?.on(event, (data) => callback(data));
         resolve();
       };
 
@@ -36,10 +36,7 @@ export class Socket {
   }
 
   static async stop<T>(event?: SocketEvent, callback?: SocketCallback<T>) {
-    if (!Socket.socket) {
-      return;
-    }
-
+    if (!Socket.socket) return;
     Socket.socket.off(event, callback);
   }
 

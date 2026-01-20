@@ -1,7 +1,8 @@
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { useRouter } from "expo-router";
 import React from "react";
-import { StyleSheet } from "react-native";
+import { Button, StyleSheet } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-
 import { ThemedView } from "../../../components/ThemedView/ThemedView";
 import { Color } from "../../../constants/colors";
 import Avatar from "./Avatar";
@@ -9,6 +10,12 @@ import Data from "./Data";
 
 function Header() {
   const insets = useSafeAreaInsets();
+  const router = useRouter();
+
+  const handleLogout = async () => {
+    await AsyncStorage.removeItem("token");
+    router.replace("/");
+  };
 
   return (
     <ThemedView
@@ -18,7 +25,7 @@ function Header() {
       ]}
     >
       <Avatar />
-
+      <Button title="Logout" onPress={handleLogout} />
       <Data />
     </ThemedView>
   );
