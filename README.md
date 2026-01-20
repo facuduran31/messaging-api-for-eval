@@ -205,5 +205,3 @@ La aplicación resultante cumple con todos los requisitos solicitados:
 Se priorizó una solución clara, funcional y alineada con buenas prácticas de React Native y TypeScript.
 
 ---
-
-Fin de la evaluación técnica
